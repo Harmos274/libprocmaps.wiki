@@ -7,6 +7,7 @@ hr_procmaps **contruct_procmaps(int pid);
 ```
 Parse `/proc/<PID>/maps` to create an object `hr_procmaps` containing information on the maps of the process **PID**.
 The `pid` argument is the **PID** of the process to get the maps of. If it is set to 0 or a negative value, the function will parse `/proc/self/maps` instead, fetching information about itself.
+**Return value:** `malloc()`'d `hr_procmaps **` on success, `NULL` on error and `errno` is set.
 
 ```C
 void destroy_procmaps(hr_procmaps **procmaps);
